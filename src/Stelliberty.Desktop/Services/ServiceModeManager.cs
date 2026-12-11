@@ -277,20 +277,21 @@ public sealed class ServiceModeManager(ServiceModePaths paths) : IServiceModeMan
                 return ServiceModeOperationResult.Failed("Service command failed to start.");
             }
 
+            // 访问重定向流后，关闭责任由调用方承担。
+            using var outputReader = process.StartInfo.RedirectStandardOutput ? process.StandardOutput : null;
+            using var errorReader = process.StartInfo.RedirectStandardError ? process.StandardError : null;
+
             if (standardInput is not null && process.StartInfo.RedirectStandardInput)
             {
-                await process.StandardInput.WriteAsync(standardInput.AsMemory(), cts.Token).ConfigureAwait(false);
-                await process.StandardInput.DisposeAsync().ConfigureAwait(false);
+                await using var inputWriter = process.StandardInput;
+                await inputWriter.WriteAsync(standardInput.AsMemory(), cts.Token).ConfigureAwait(false);
             }
 
-            var outputTask = process.StartInfo.RedirectStandardOutput
-                ? process.StandardOutput.ReadToEndAsync(cts.Token)
-                : Task.FromResult(string.Empty);
-            var errorTask = process.StartInfo.RedirectStandardError
-                ? process.StandardError.ReadToEndAsync(cts.Token)
-                : Task.FromResult(string.Empty);
+            var outputTask = outputReader?.ReadToEndAsync(cts.Token) ?? Task.FromResult(string.Empty);
+            var errorTask = errorReader?.ReadToEndAsync(cts.Token) ?? Task.FromResult(string.Empty);
+            var exitTask = process.WaitForExitAsync(cts.Token);
 
-            await process.WaitForExitAsync(cts.Token).ConfigureAwait(false);
+            await Task.WhenAll(exitTask, outputTask, errorTask).ConfigureAwait(false);
             var output = await outputTask.ConfigureAwait(false);
             var error = await errorTask.ConfigureAwait(false);
 
