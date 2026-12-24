@@ -800,18 +800,18 @@ dependencies = [
 
 [[package]]
 name = "interoptopus"
-version = "0.16.7"
+version = "0.16.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "29ba0de9982e496b737a60be22b47d5f32d02644c237d359c7c511e49a20cad2"
+checksum = "b5b299a85d4de55b9722de96d00836b607af91de88091081e09e8026013a633e"
 dependencies = [
  "interoptopus_proc",
 ]
 
 [[package]]
 name = "interoptopus_backends"
-version = "0.16.7"
+version = "0.16.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a6dfee51f843063b705e4ea2f06e55a1972f78ea0b7fb21ee1e39188eb1878aa"
+checksum = "576a91ecd3e970edb193de93841e4a26e13fc493dc6f4df7ade7bb68f91e7b2b"
 dependencies = [
  "interoptopus",
  "tar",
@@ -820,9 +820,9 @@ dependencies = [
 
 [[package]]
 name = "interoptopus_csharp"
-version = "0.16.7"
+version = "0.16.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2a0b7845da328e7ca22988455210f6ab8d0fb8e762746c3c907e4a7de6ec409b"
+checksum = "2b3946168bf048e5c6ea686ba786ee7cdef9471b6067a1cb453cc8f19fc1747a"
 dependencies = [
  "interoptopus",
  "interoptopus_backends",
@@ -830,18 +830,18 @@ dependencies = [
 
 [[package]]
 name = "interoptopus_proc"
-version = "0.16.7"
+version = "0.16.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e1058f63af0728b0076c82bf11bd51dbb54fbe564bd87c107964fa560ec9b301"
+checksum = "2f133549d3a77e002e98a4679f80aeddb6ea538298af17ce74b5e859c5eb4696"
 dependencies = [
  "interoptopus_proc_impl",
 ]
 
 [[package]]
 name = "interoptopus_proc_impl"
-version = "0.16.7"
+version = "0.16.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "36fce6a232d2fe772a1d30d5e548ca08033f601152a96cd08c05871482f77ad9"
+checksum = "d0de23aa6e659f50ec507373ff343d99b31eb8c0376c48cf8552c3306296db0b"
 dependencies = [
  "prettyplease",
  "proc-macro2",
@@ -923,9 +923,9 @@ checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
 
 [[package]]
 name = "libc"
-version = "0.2.191"
+version = "0.2.192"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 
 [[package]]
 name = "linux-raw-sys"
